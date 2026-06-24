@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>5v5 — Elencos do CBLOL</title>
+    <meta name="description" content="Role um ano do CBLOL, monte um elenco dos sonhos com cinco posições e simule o split.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#menu" aria-label="Início do 5v5">
+          <span class="brand-mark">5v5</span>
+          <span>Elencos do CBLOL</span>
+        </a>
+        <nav class="top-actions" aria-label="Navegação">
+          <button class="ghost-button" id="menuBtn" type="button">Menu</button>
+          <button class="ghost-button" id="profileBtn" type="button">Perfil</button>
+          <button class="ghost-button" id="infoBtn" type="button">Chances</button>
+          <button class="ghost-button" id="browseBtn" type="button">Elencos</button>
+          <button class="ghost-button" id="themeBtn" type="button" aria-expanded="false" aria-controls="themeMenu">Tema</button>
+          <div class="theme-menu" id="themeMenu" hidden>
+            <button type="button" data-theme-choice="league">League of Legends</button>
+            <button type="button" data-theme-choice="cblol">CBLOL</button>
+            <button type="button" data-theme-choice="pain">paiN Gaming</button>
+            <button type="button" data-theme-choice="vks">Vivo Keyd Stars</button>
+            <button type="button" data-theme-choice="loud">LOUD</button>
+            <button type="button" data-theme-choice="furia">FURIA</button>
+            <button type="button" data-theme-choice="red">RED Canids</button>
+            <button type="button" data-theme-choice="fluxo">Fluxo W7M</button>
+            <button type="button" data-theme-choice="leviatan">Leviatán</button>
+            <button type="button" data-theme-choice="los">LOS</button>
+          </div>
+        </nav>
+      </header>
+
+      <div class="screen" id="menuScreen" data-screen="menu">
+        <section class="hero" id="menu">
+          <div class="hero-copy">
+            <p class="eyebrow">CBLOL dos sonhos · 2012 — 2026</p>
+            <div class="menu-title-lockup">
+              <span class="menu-badge">5v5</span>
+              <h1>Escolha lendas. Construa um legado.</h1>
+            </div>
+            <p class="lede">Role elencos reais, escolha uma peça por rodada e leve seu quinteto por grupos, mata-mata em BO5 e uma final valendo legado.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="startBtn" type="button">Jogar agora →</button>
+              <button class="secondary-button" id="randomBtn" type="button">Começar rápido</button>
+            </div>
+            <div class="menu-pill-row" aria-label="Resumo do jogo">
+              <span><b>206</b> elencos</span>
+              <span><b>1638</b> entradas</span>
+              <span><b>BO5</b> mata-mata</span>
+            </div>
+          </div>
+
+          <aside class="menu-arena" aria-label="Exemplo de elenco">
+            <div class="arena-head">
+              <span>Preview do draft</span>
+              <b>Summoner's Rift</b>
+            </div>
+            <div class="rift-card">
+              <div class="rift-lines" aria-hidden="true">
+                <span class="river"></span>
+                <span class="lane lane-top"></span>
+                <span class="lane lane-mid"></span>
+                <span class="lane lane-bot"></span>
+                <span class="base base-blue"></span>
+                <span class="base base-red"></span>
+                <span class="nexus nexus-blue"></span>
+                <span class="nexus nexus-red"></span>
+                <span class="camp camp-blue-top"></span>
+                <span class="camp camp-blue-bot"></span>
+                <span class="camp camp-red-top"></span>
+                <span class="camp camp-red-bot"></span>
+                <span class="tower tower-top-1"></span>
+                <span class="tower tower-top-2"></span>
+                <span class="tower tower-mid-1"></span>
+                <span class="tower tower-mid-2"></span>
+                <span class="tower tower-bot-1"></span>
+                <span class="tower tower-bot-2"></span>
+              </div>
+              <div class="role-chip top"><b>TOP</b><span>Robo</span></div>
+              <div class="role-chip jungle"><b>JNG</b><span>Revolta</span></div>
+              <div class="role-chip mid"><b>MID</b><span>tinowns</span></div>
+              <div class="role-chip bot"><b>ADC</b><span>brTT</span></div>
+              <div class="role-chip support"><b>SUP</b><span>Ceos</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="steps" aria-label="Como funciona">
+          <div class="step"><span>01</span><b>Role</b><p>Revele um elenco histórico</p></div>
+          <div class="step"><span>02</span><b>Draft</b><p>Escolha uma posição aberta e role de novo</p></div>
+          <div class="step"><span>03</span><b>Simule</b><p>Fase de grupos, top 6 e BO5</p></div>
+        </section>
+
+        <section class="browser" id="browser" aria-label="Arquivo de elencos">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Arquivo</p>
+              <h2>Todos os elencos recuperados do CBLOL</h2>
+              <p class="rating-feedback-link">
+                <a id="ratingFeedbackBtn" href="#rating-feedback">Discorda de alguma avaliação?</a>
+              </p>
+            </div>
+            <input id="searchInput" type="search" placeholder="Buscar time ou jogador">
+          </div>
+          <div class="roster-list" id="rosterList"></div>
+        </section>
+      </div>
+
+      <section class="screen profile-screen" id="profileScreen" data-screen="profile" aria-label="Perfil local">
+        <section class="profile-panel" id="profile" aria-label="Perfil local">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Perfil local</p>
+              <h2>Seu técnico e sua organização</h2>
+            </div>
+          </div>
+          <div class="profile-grid">
+            <form class="profile-form" id="profileForm">
+              <label>
+                Nome do jogador
+                <input id="profilePlayerName" type="text" maxlength="28" placeholder="Ex: Tiago">
+              </label>
+              <label>
+                Nome do time
+                <input id="profileTeamName" type="text" maxlength="28" placeholder="Ex: 5v5 Esports">
+              </label>
+              <button class="primary-button" type="submit">Salvar perfil</button>
+              <button class="secondary-button" id="exportSaveBtn" type="button">Exportar save</button>
+              <button class="secondary-button" id="importSaveBtn" type="button">Importar save</button>
+              <input id="importSaveInput" type="file" accept="application/json,.json" hidden>
+              <button class="secondary-button danger-button" id="resetAchievementsBtn" type="button">Resetar conquistas</button>
+              <button class="secondary-button danger-button" id="resetProfileBtn" type="button">Resetar perfil</button>
+            </form>
+            <div class="profile-stats" id="profileStats"></div>
+          </div>
+          <div class="history-list" id="historyList"></div>
+          <section class="achievement-section" aria-label="Conquistas">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Conquistas</p>
+                <h2>Badges desbloqueadas</h2>
+              </div>
+              <strong id="achievementCount">0/0</strong>
+            </div>
+            <div class="achievement-list" id="achievementList"></div>
+          </section>
+        </section>
+      </section>
+
+      <section class="screen info-screen" id="infoScreen" data-screen="info" aria-label="Chances e simulação">
+        <section class="profile-panel info-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Simulação</p>
+              <h2>Como funcionam as chances</h2>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <article class="info-card highlight">
+              <span>01</span>
+              <h3>Overall vira força</h3>
+              <p>O overall médio é a base da força do seu time. Jogadores melhores aumentam a chance de vitória, mas não garantem resultado automático.</p>
+            </article>
+            <article class="info-card">
+              <span>02</span>
+              <h3>Sinergia conta</h3>
+              <p>Ter vários jogadores da mesma organização dá bônus de entrosamento. O jogo também considera a era do elenco e uma pequena variação aleatória.</p>
+            </article>
+            <article class="info-card">
+              <span>03</span>
+              <h3>Chance de vitória</h3>
+              <p>Cada mapa compara a força dos dois times. A chance é proporcional, mas com piso e teto para manter zebras possíveis.</p>
+              <code>chance = sua força / (sua força + força rival)</code>
+            </article>
+            <article class="info-card">
+              <span>04</span>
+              <h3>Perfect Game</h3>
+              <p>Perfect Game é vencer sem sofrer kills. Times com overall acima de 95 têm chance maior; acima de 97, a chance sobe mais um pouco.</p>
+            </article>
+            <article class="info-card">
+              <span>05</span>
+              <h3>Vitória por sorte</h3>
+              <p>Em 0,5% das partidas quase perdidas, o jogo pode virar no último instante. A barra de controle mostra isso: seu time parece atrás até roubar a vitória no fim.</p>
+            </article>
+            <article class="info-card">
+              <span>06</span>
+              <h3>A barra não é spoiler</h3>
+              <p>No começo do jogo, a barra é mais caótica. Ela só passa a refletir melhor o resultado provável depois que a partida avança.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen game" id="draftScreen" data-screen="draft" aria-label="Draft de elenco do CBLOL">
+        <div class="panel controls-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Elenco rolado</p>
+              <h2 id="seasonTitle">Pronto para rolar</h2>
+            </div>
+          </div>
+
+          <div class="rolled-card" id="rolledCard">
+            <p>Role o dado para revelar um elenco.</p>
+          </div>
+
+          <div class="roll-box" id="rollBox">
+            <p id="rollPrompt">Role para sortear um elenco do CBLOL</p>
+            <button class="roll-main" id="rollBtn" type="button">Rolar 🎲</button>
+            <div class="reroll-box" id="rerollBox">
+              <p id="rerollCount">Rerolls: 3</p>
+              <div class="reroll-actions">
+                <button class="reroll-button" id="rerollTeamBtn" type="button">↺ Outro time</button>
+                <button class="reroll-button" id="rerollYearBtn" type="button">↺ Outro ano</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div><span id="eventCount">0</span><small>eventos</small></div>
+            <div><span id="rosterCount">0</span><small>elencos</small></div>
+            <div><span id="playerCount">0</span><small>entradas</small></div>
+          </div>
+
+          <div class="source-box">
+            <span>Fonte</span>
+            <a id="sourceLink" href="https://lol.fandom.com/wiki/CBLOL" target="_blank" rel="noreferrer">Leaguepedia</a>
+          </div>
+        </div>
+
+        <div class="panel draft-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Seu time</p>
+              <h2>Quadro do draft</h2>
+            </div>
+          </div>
+          <div class="draft-slots" id="draftSlots"></div>
+          <div class="team-average" id="teamAverage" aria-live="polite"></div>
+          <div class="bench">
+            <div class="bench-head">
+              <b id="poolTitle">Jogadores rolados</b>
+              <span id="poolMeta"></span>
+            </div>
+            <div class="player-pool" id="playerPool"></div>
+          </div>
+          <button class="primary-button full" id="simulateBtn" type="button">Começar fase de grupos →</button>
+          <div class="result" id="resultBox" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="screen browser tournament" id="tournamentScreen" data-screen="tournament" aria-label="Simulação do torneio">
+        <div class="run-head">
+          <div>
+            <p class="eyebrow" id="runSeed">O split</p>
+            <h2>O split</h2>
+          </div>
+          <div class="run-toolbar" aria-label="Controles do split">
+            <button class="primary-button compact" id="runManualBtn" type="button" aria-pressed="true">Jogo a jogo</button>
+            <button class="secondary-button compact" id="runAutoBtn" type="button" aria-pressed="false">Automático</button>
+            <button class="secondary-button compact" id="runSpeedBtn" type="button">Normal ▾</button>
+            <button class="secondary-button compact" id="runMenuBtn" type="button">Opções ▾</button>
+          </div>
+        </div>
+        <div class="run-divider"></div>
+        <div class="run-log" id="runLog">
+          <div class="match-list" id="groupMatches"></div>
+          <div class="standings" id="standings"></div>
+          <div class="bracket" id="bracket"></div>
+        </div>
+        <button class="primary-button full" id="nextMatchBtn" type="button">Jogar próxima partida →</button>
+        <div class="run-summary" id="runSummary"></div>
+        <div class="run-actions" id="runActions">
+          <button class="primary-button" id="playAgainBtn" type="button">Jogar de novo</button>
+          <button class="secondary-button" id="redoRunBtn" type="button">Refazer split</button>
+          <button class="secondary-button" id="goMenuBtn" type="button">Ir ao menu</button>
+        </div>
+      </section>
+    </main>
+    <div class="feedback-modal" id="ratingFeedbackModal" hidden>
+      <div class="feedback-backdrop" data-close-feedback></div>
+      <section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="ratingFeedbackTitle">
+        <header class="feedback-head">
+          <div>
+            <p class="eyebrow">Avaliações · Feedback</p>
+            <h2 id="ratingFeedbackTitle">Contestar avaliação</h2>
+          </div>
+          <button class="feedback-close" id="ratingFeedbackCloseBtn" type="button" aria-label="Fechar">×</button>
+        </header>
+        <form class="feedback-form" id="ratingFeedbackForm">
+          <label>
+            Jogador
+            <input id="feedbackPlayer" type="text" placeholder="ex: brTT" required>
+          </label>
+          <div class="feedback-row">
+            <label>
+              Time
+              <input id="feedbackTeam" type="text" placeholder="ex: paiN Gaming">
+            </label>
+            <label>
+              Split / ano
+              <input id="feedbackSeason" type="text" placeholder="ex: CBLOL 2015 Split 2">
+            </label>
+          </div>
+          <label class="feedback-rating">
+            Rating sugerido
+            <span>
+              <input id="feedbackRating" type="number" min="1" max="99" placeholder="88" required>
+              <em>de 1 a 99</em>
+            </span>
+          </label>
+          <label>
+            Motivo
+            <textarea id="feedbackReason" placeholder="Explica por que esse rating faz mais sentido..." required></textarea>
+          </label>
+          <p class="feedback-status" id="ratingFeedbackStatus" aria-live="polite"></p>
+          <div class="feedback-actions">
+            <button class="secondary-button compact" id="ratingFeedbackCancelBtn" type="button">Cancelar</button>
+            <button class="primary-button compact" type="submit">Enviar contestação</button>
+          </div>
+        </form>
+      </section>
+    </div>
+    <div class="achievement-toast" id="achievementToast" aria-live="polite" hidden></div>
+
+    <script src="cblol-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
